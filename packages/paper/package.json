@@ -1,0 +1,8 @@
+{
+  "name": "@jrydesk/paper",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./paper.css": "./paper.css" },
+  "scripts": { "typecheck": "tsc -p .", "test": "vitest run", "preview": "node preview/make.ts" }
+}

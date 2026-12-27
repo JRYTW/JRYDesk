@@ -1,0 +1,29 @@
+{
+  "name": "jrydesk",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w @jrydesk/client && npm run build -w @jrydesk/host",
+    "start": "npm run build && npm run start -w @jrydesk/host",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dist": "npm run build && npm run dist -w @jrydesk/host"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "license": "GPL-3.0-only"
+}

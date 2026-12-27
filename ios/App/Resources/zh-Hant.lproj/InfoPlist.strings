@@ -1,0 +1,5 @@
+/* What iOS asks before the app may do it. */
+NSCameraUsageDescription = "用來掃描電腦上的 QR code，直接連線。";
+NSLocalNetworkUsageDescription = "用來連線到同一個網路上、正在執行 JRYDesk 的電腦。";
+NSMicrophoneUsageDescription = "JRYDesk 只播放電腦的聲音，不會使用麥克風。";
+NSPhotoLibraryAddUsageDescription = "用來將錄影和從電腦下載的圖片與影片儲存到「照片」。";

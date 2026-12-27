@@ -1,0 +1,137 @@
+/* JRYDesk: tokens and the few parts that every screen shares. Calm surfaces; colour is for what matters now. */
+/*
+ * Which look: attributes of the root element, see src/look.ts. Without them it is ember in the theme of the system.
+ * A colour is written once for both themes: var(--light, …) var(--dark, …). One of the two is `initial`, so its fallback counts,
+ * the other an empty value. test/look.test.ts reads this file and computes the contrast of every pair.
+ */
+:root, :root[data-theme='light'] { color-scheme: light; --light: initial; --dark: ; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --light: ; --dark: initial; } }
+:root[data-theme='dark'] { color-scheme: dark; --light: ; --dark: initial; }
+
+:root {
+  --table: var(--light, #f5f5f5) var(--dark, #111111);        /* the window */
+  --sheet: var(--light, #ffffff) var(--dark, #1a1a1a);        /* cards */
+  --sheet-2: var(--light, #ebebeb) var(--dark, #282828);      /* wells, fields, plain buttons */
+  --ink: var(--light, #111111) var(--dark, #fafafa);
+  --ink-2: var(--light, #5b5b5b) var(--dark, #a6a6a6);
+  --edge: var(--light, #1111111f) var(--dark, #fafafa1f);
+  --lagoon: var(--light, #bb380c) var(--dark, #ff6b3d);       /* the accent, whatever its colour: actions, selected, focus */
+  --on-lagoon: var(--light, #ffffff) var(--dark, #240a02);
+  --deep: var(--light, #7f2405) var(--dark, #ffa384);         /* the accent with high contrast */
+  --coral: var(--light, #33ab9d) var(--dark, #5cc6b9);        /* live: somebody is connected, something is recorded. Sea green next to a warm accent, coral next to a cool one */
+  --on-coral: #03231f;
+  --sun: var(--light, #ffc24d) var(--dark, #ffcb66);
+  --on-sun: #3b2600;
+  --danger: var(--light, #b3201c) var(--dark, #ff9c90);
+  --danger-sheet: var(--light, #fde5e2) var(--dark, #3f1c19);
+  --warn-sheet: var(--light, #fff1cf) var(--dark, #443616);
+  --good: var(--light, #1a8245) var(--dark, #3ecf7a);         /* online, and offline: next to the word, never alone */
+  --bad: var(--light, #cf2a2a) var(--dark, #ff5252);
+  --stage: #111111;                                              /* around the picture of a computer, in both themes */
+  --tile: #c23f10; --tile-2: #3f66b8; --tile-3: #a81839;       /* coloured tiles with white words, the same by day and by night */
+  --under: var(--lagoon);
+  --shade: var(--light, 17 17 17) var(--dark, 0 0 0);
+  --grain: linear-gradient(transparent, transparent);
+  --spring: cubic-bezier(.2, .9, .3, 1);
+  --glide: cubic-bezier(.2, .8, .2, 1);
+}
+:root[data-palette='ocean'] {
+  --tile: #1759a8; --tile-2: #0f766e; --tile-3: #b3301f;
+  --table: var(--light, #f0f4f9) var(--dark, #10161f); --sheet: var(--light, #ffffff) var(--dark, #18212e); --sheet-2: var(--light, #e6edf6) var(--dark, #222e3e);
+  --ink: var(--light, #12202f) var(--dark, #eaf0f8); --ink-2: var(--light, #51627a) var(--dark, #9fb1c8); --edge: var(--light, #12202f1c) var(--dark, #eaf0f81f);
+  --lagoon: var(--light, #1759a8) var(--dark, #82b6f7); --on-lagoon: var(--light, #ffffff) var(--dark, #061c38); --deep: var(--light, #0d3f80) var(--dark, #b3d4ff);
+  --coral: var(--light, #ff6b3d) var(--dark, #ff7a50); --on-coral: #2b0c02;
+  --danger: var(--light, #b3301f) var(--dark, #ffab98); --danger-sheet: var(--light, #fde7e1) var(--dark, #45251f);
+  --stage: #10161f;
+  --shade: var(--light, 10 26 48) var(--dark, 0 0 0);
+}
+:root[data-palette='graphite'] {
+  --tile: #38414d; --tile-2: #4a6a86; --tile-3: #b3301f;
+  --table: var(--light, #f3f4f5) var(--dark, #131416); --sheet: var(--light, #ffffff) var(--dark, #1d1f22); --sheet-2: var(--light, #e9ebed) var(--dark, #292c30);
+  --ink: var(--light, #1a1d21) var(--dark, #eff0f2); --ink-2: var(--light, #5a6068) var(--dark, #a7adb5); --edge: var(--light, #1a1d211f) var(--dark, #eff0f220);
+  --lagoon: var(--light, #38414d) var(--dark, #c6ced8); --on-lagoon: var(--light, #ffffff) var(--dark, #171b20); --deep: var(--light, #252c35) var(--dark, #e3e8ee);
+  --coral: var(--light, #ff6b3d) var(--dark, #ff7a50); --on-coral: #2b0c02;
+  --danger: var(--light, #b3301f) var(--dark, #ffab98); --danger-sheet: var(--light, #fde7e1) var(--dark, #45251f);
+  --stage: #131416;
+  --shade: var(--light, 20 23 28) var(--dark, 0 0 0);
+}
+:root[data-palette='terracotta'] {
+  --tile: #9b4722; --tile-2: #4a6b52; --tile-3: #a81b3f;
+  --table: var(--light, #f8f2ec) var(--dark, #1b1411); --sheet: var(--light, #fffdfa) var(--dark, #271d19); --sheet-2: var(--light, #f2e7de) var(--dark, #362923);
+  --ink: var(--light, #2b1b14) var(--dark, #f6eeea); --ink-2: var(--light, #705a4d) var(--dark, #c0a89c); --edge: var(--light, #2b1b1420) var(--dark, #f6eeea1f);
+  --lagoon: var(--light, #9b4722) var(--dark, #efa27f); --on-lagoon: var(--light, #ffffff) var(--dark, #35140a); --deep: var(--light, #6f2e12) var(--dark, #ffc9b0);
+  --danger: var(--light, #a81b3f) var(--dark, #ffa5b1); --danger-sheet: var(--light, #fce4e8) var(--dark, #4a1f2a); --bad: var(--light, #cf2347) var(--dark, #ff5f78);
+  --stage: #1b1411;
+  --shade: var(--light, 52 28 16) var(--dark, 0 0 0);
+}
+:root[data-palette='plum'] {
+  --tile: #7a3b87; --tile-2: #3f5fa8; --tile-3: #b3301f;
+  --table: var(--light, #f6f2f7) var(--dark, #181319); --sheet: var(--light, #ffffff) var(--dark, #231b25); --sheet-2: var(--light, #efe7f1) var(--dark, #312634);
+  --ink: var(--light, #251a29) var(--dark, #f4eef5); --ink-2: var(--light, #685a6e) var(--dark, #b8a7bd); --edge: var(--light, #251a291c) var(--dark, #f4eef51f);
+  --lagoon: var(--light, #7a3b87) var(--dark, #d9a6e4); --on-lagoon: var(--light, #ffffff) var(--dark, #2c0f34); --deep: var(--light, #572463) var(--dark, #efcdf6);
+  --coral: var(--light, #ff6b3d) var(--dark, #ff7a50); --on-coral: #2b0c02;
+  --danger: var(--light, #b3301f) var(--dark, #ffab98); --danger-sheet: var(--light, #fde7e1) var(--dark, #45251f);
+  --stage: #181319;
+  --shade: var(--light, 38 16 44) var(--dark, 0 0 0);
+}
+/* High contrast: ink at the ends of the scale, edges that can be seen, and 7:1 everywhere. */
+:root[data-contrast] {
+  --tile: #333333; --tile-2: #1f3d78; --tile-3: #7d0f14;
+  --stage: #000000; --table: var(--light, #ffffff) var(--dark, #000000); --sheet: var(--light, #ffffff) var(--dark, #0b0b0b); --sheet-2: var(--light, #f0f0f0) var(--dark, #1d1d1d);
+  --ink: var(--light, #000000) var(--dark, #ffffff); --ink-2: var(--light, #303030) var(--dark, #dedede); --edge: var(--light, #4d4d4d) var(--dark, #b3b3b3);
+  --lagoon: var(--deep); --on-lagoon: var(--light, #ffffff) var(--dark, #000000); --on-coral: #000000; --on-sun: #000000;
+  --danger: var(--light, #7d0f14) var(--dark, #ffc2b8); --danger-sheet: var(--light, #ffeeea) var(--dark, #35120e); --warn-sheet: var(--light, #fff4d6) var(--dark, #2e2408);
+}
+
+.paper { position: relative; border-radius: var(--round, 8px); background: var(--fill, var(--sheet)); box-shadow: 0 0 0 1px var(--edge), 0 1px 3px rgb(var(--shade) / .06); }
+
+.btn {
+  position: relative; border: 0; border-radius: var(--round, 4px); background: var(--fill, var(--sheet-2)); color: var(--text, var(--ink)); font: inherit; font-weight: 600; cursor: pointer;
+  min-height: 36px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; transition: filter .15s, background-color .15s;
+}
+.btn.main, .btn.go { --fill: var(--lagoon); --text: var(--on-lagoon); }
+.btn.stop { --fill: var(--danger-sheet); --text: var(--danger); }
+.btn:disabled { cursor: default; opacity: .5; }
+@media (hover: hover) { .btn:hover:not(:disabled) { filter: brightness(var(--light, .95) var(--dark, 1.12)); } }
+.btn:active:not(:disabled) { filter: brightness(.9); }
+:focus-visible { outline: 2px solid var(--lagoon); outline-offset: 2px; border-radius: 8px; }
+:root[data-contrast] :focus-visible { outline-width: 3px; }
+:root[data-contrast] .btn { box-shadow: 0 0 0 1px var(--edge); }
+
+.cutout { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* No movement: the choice of the user (applyLook), or of the system. */
+:root[data-calm] *, :root[data-calm] *::before, :root[data-calm] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Contrast themes of Windows: its colours, and edges where there were only shades. */
+@media (forced-colors: active) {
+  :root, :root[data-palette], :root[data-contrast] {
+    --table: Canvas; --sheet: Canvas; --sheet-2: Canvas; --ink: CanvasText; --ink-2: CanvasText; --edge: CanvasText; --lagoon: Highlight; --on-lagoon: HighlightText;
+    --coral: Highlight; --on-coral: HighlightText; --sun: Highlight; --on-sun: HighlightText; --danger: CanvasText; --danger-sheet: Canvas; --warn-sheet: Canvas;
+  }
+  .paper { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .btn { border: 1px solid ButtonBorder; }
+  .btn:disabled { opacity: 1; color: GrayText; border-color: GrayText; }
+  :focus-visible { outline: 3px solid Highlight; }
+}
+
+/* The card that says which plan somebody has. Dark like the stage, whatever the theme; its metal is the accent, for the highest one champagne. */
+.member { --metal: var(--ink-2); --from: var(--ink-2); --mid: var(--ink-2); --to: var(--ink-2); --title: inherit; position: relative; display: flex; flex-direction: column; width: min(100%, 320px); aspect-ratio: 8 / 5; padding: 18px 20px; overflow: hidden; border-radius: 14px; background: var(--sheet-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); }
+.member[data-plan='paid'], .member[data-plan='admin'] { background: linear-gradient(125deg, color-mix(in srgb, var(--metal) 15%, #0b0b0b), #0b0b0b 48%, color-mix(in srgb, var(--metal) 9%, #0b0b0b)); color: #f7f7f7; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--metal) 38%, transparent); }
+/* gold and platinum, whatever the theme */
+[data-plan='paid'] { --metal: #dcc189; --from: #fbf0d3; --mid: #d3b574; --to: #83683a; --title: #f2e2bd; }
+[data-plan='admin'] { --metal: #c3ccd6; --from: #ffffff; --mid: #b4bfca; --to: #59636e; --title: #eef3f8; }
+.member svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.member stop { stop-color: var(--metal); } .member .hi { stop-opacity: .5; } .member .lo { stop-opacity: .1; } .member .half { stop-opacity: .34; } .member .end { stop-opacity: .14; }
+.member .from { stop-color: var(--from); } .member .mid { stop-color: var(--mid); } .member .to { stop-color: var(--to); }
+.member .letter { fill: url(#member-letter); stroke: var(--metal); stroke-width: .7; stroke-opacity: .5; } .member .dot { fill: url(#member-dot); }
+.member[data-plan='free'] svg { opacity: .4; }
+.member > * { position: relative; }
+.member .brand-name { font-size: 13px; font-weight: 600; }
+.member strong { margin-top: auto; font-size: 40px; font-weight: 300; line-height: 1.1; letter-spacing: -.02em; }
+.member strong { color: var(--title); }
+.member .foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 12.5px; color: inherit; opacity: .78; }
+.member .foot span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.member .foot span:last-child { flex: none; }
+.plan-badge[data-plan='paid'], .plan-badge[data-plan='admin'] { justify-self: start; width: fit-content; padding: 0 7px; border-radius: 4px; background: #0b0b0b; color: var(--metal); font-size: 11.5px; font-weight: 600; line-height: 1.5; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--metal) 40%, transparent); }

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
+<title>JRYDesk 連線請求</title>
+<link rel="stylesheet" href="../paper.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="prompt.css">
+</head>
+<body role="alertdialog" aria-labelledby="title" aria-describedby="text">
+<main>
+  <h1 id="title"><span id="name"></span></h1>
+  <p id="text">想連線到這台電腦，來自 <span id="ip"></span></p>
+  <fieldset>
+    <legend>給予權限組</legend>
+    <div id="roles"></div>
+  </fieldset>
+  <p id="may" class="muted" role="status"></p>
+</main>
+<footer><span id="left" class="muted"></span><button id="no" class="btn">拒絕</button><button id="yes" class="btn go" disabled>接受</button></footer>
+<script src="prompt.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`paper art > matches the numbers that the Swift port is tested with 1`] = `
+[
+  2970210856,
+  0.3115579979494214,
+  0.7331141149625182,
+  0.5317909519653767,
+]
+`;

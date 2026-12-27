@@ -1,0 +1,102 @@
+{
+  "name": "@jrydesk/host",
+  "productName": "JRYDesk",
+  "description": "JRYDesk Windows host",
+  "author": "JRYDesk",
+  "version": "5.0.0",
+  "release": 58,
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "icon": "node scripts/make-icon.mjs",
+    "start": "electron .",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "dist": "node native/build.mjs && electron-builder --win"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "devDependencies": {
+    "@jrydesk/i18n": "*",
+    "@jrydesk/paper": "*",
+    "@jrydesk/protocol": "*",
+    "@jrydesk/server": "*",
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
+    "qrcode": "^1.5.4",
+    "@types/qrcode": "*",
+    "ws": "^8.23.4"
+  },
+  "build": {
+    "appId": "app.jrydesk.host",
+    "productName": "JRYDesk",
+    "copyright": "© 2026 JRYTW",
+    "electronVersion": "45.8.2",
+    "npmRebuild": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**",
+      "assets/**",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asarUnpack": [
+      "**/node_modules/koffi/**",
+      "**/node_modules/@koromix/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../client/dist",
+        "to": "client"
+      },
+      {
+        "from": "native/bin/jrydesk-native.exe",
+        "to": "native/jrydesk-native.exe"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": true
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "guid": "ca2f51b7-1348-535e-a63a-1cc803b92aec",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "installer.nsh",
+      "artifactName": "JRYDesk-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "JRYDesk-Portable.${ext}"
+    }
+  }
+}

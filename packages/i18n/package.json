@@ -1,0 +1,8 @@
+{
+  "name": "@jrydesk/i18n",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./*.json": "./src/*.json" },
+  "scripts": { "typecheck": "tsc -p .", "test": "vitest run", "check": "node scripts/check.mjs" }
+}

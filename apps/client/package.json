@@ -1,0 +1,14 @@
+{
+  "name": "@jrydesk/client",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": { "@jrydesk/i18n": "*", "@jrydesk/paper": "*", "@jrydesk/protocol": "*", "qrcode": "^1.5.4", "react": "^19", "react-dom": "^19" },
+  "devDependencies": { "@vitejs/plugin-react": "*", "@types/qrcode": "*", "@types/react": "^19", "@types/react-dom": "^19", "vite": "^8" }
+}

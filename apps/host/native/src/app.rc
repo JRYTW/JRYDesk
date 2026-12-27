@@ -1,0 +1,26 @@
+#include <winver.h>
+#include "version.h"
+#pragma code_page(65001)
+
+1 ICON "icon.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION JRYDESK_VERSION_LIST
+PRODUCTVERSION JRYDESK_VERSION_LIST
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+{
+  BLOCK "StringFileInfo"
+  {
+    BLOCK "040404B0"
+    {
+      VALUE "CompanyName", "JRYDesk"
+      VALUE "FileDescription", "JRYDesk 系統服務"
+      VALUE "FileVersion", JRYDESK_VERSION
+      VALUE "OriginalFilename", "jrydesk-native.exe"
+      VALUE "ProductName", "JRYDesk"
+      VALUE "ProductVersion", JRYDESK_VERSION
+    }
+  }
+  BLOCK "VarFileInfo" { VALUE "Translation", 0x0404, 1200 }
+}
