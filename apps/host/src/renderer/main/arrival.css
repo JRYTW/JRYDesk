@@ -1,0 +1,48 @@
+/* What follows a sign-in: the opening, then the tour of the window. */
+#arrival, #tour { position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; padding: 0; overflow: hidden; background: none; box-shadow: none; }
+#arrival::backdrop, #tour::backdrop { background: none; }
+
+#arrival[open] { display: grid; place-items: center; outline: none; }
+#arrival > * { grid-area: 1 / 1; }
+#arrival-back { position: absolute; inset: 0; background: var(--table); }
+#arrival-dots { position: absolute; inset: -4%; opacity: 0; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 22%, transparent) 1.2px, transparent 1.7px) center / 30px 30px; mask-image: radial-gradient(circle at 50% 48%, #000 8%, transparent 62%); }
+#arrival-glow { width: 760px; height: 760px; opacity: 0; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--lagoon) 26%, transparent), transparent 62%); }
+.a-waves { display: grid; place-items: center; }
+.a-waves i { grid-area: 1 / 1; width: 150px; height: 150px; opacity: 0; border: 1.5px solid var(--lagoon); border-radius: 30px; }
+
+#arrival-who { position: relative; width: 120px; height: 120px; margin-bottom: 40px; }
+#arrival-who > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--sheet-2); stroke-width: 3.5; }
+#arrival-ring { stroke: var(--lagoon); stroke-linecap: round; stroke-dasharray: 1; rotate: -90deg; transform-origin: 60px 60px; }
+#arrival-spark { transform-origin: 60px 60px; fill: var(--lagoon); stroke: none; filter: drop-shadow(0 0 6px var(--lagoon)); }
+#arrival-face { position: absolute; inset: 12px; width: auto; height: auto; font-size: 38px; }
+#arrival-face .i { width: 46px; height: 46px; }
+#arrival-badge { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--lagoon); box-shadow: 0 0 0 5px var(--table); }
+#arrival-badge svg { width: 19px; height: 19px; fill: none; stroke: var(--on-lagoon); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The logo of 16 x 16 squares, of which it covers 8 x 10. */
+.a-logo { position: relative; width: 96px; height: 120px; }
+.a-logo i { position: absolute; background: var(--ink); }
+.a-logo i:nth-child(1) { left: 60px; top: 0; width: 36px; height: 120px; }
+.a-logo i:nth-child(2) { left: 0; top: 84px; width: 96px; height: 36px; }
+.a-logo i:nth-child(3) { left: 0; top: 60px; width: 36px; height: 60px; }
+.a-logo i:nth-child(4) { left: 0; top: 0; width: 36px; height: 36px; background: var(--lagoon); }
+#arrival:not(.still) .a-logo i, #arrival:not(.still) :is(.a-word, #arrival-hello) { will-change: transform; }
+
+.a-word { display: flex; margin-top: 118px; overflow: hidden; font: 700 46px/1.25 "Segoe UI Variable Display", "Segoe UI", sans-serif; letter-spacing: -.01em; }
+.a-word b { display: block; font-weight: inherit; transform: translateY(110%); }
+#arrival-hello { margin-top: 212px; opacity: 0; color: var(--ink-2); font-size: 17px; }
+#arrival-text { position: relative; margin-top: 158px; font-size: 16px; font-weight: 600; }
+.a-logo i { opacity: 0; }
+#arrival-skip { position: absolute; right: 24px; bottom: 20px; color: var(--ink-2); }
+#arrival.held :is(#arrival-ring, #arrival-spark, #arrival-badge, #arrival-skip) { visibility: hidden; }
+
+#tour[open] { display: block; animation: tour-in .3s ease-out; }
+#tour.first * { transition: none; }
+@keyframes tour-in { from { opacity: 0; } }
+#tour-hole { position: absolute; border-radius: 14px; box-shadow: 0 0 0 200vmax rgb(0 0 0 / .62), inset 0 0 0 2px var(--lagoon); transition: transform .42s cubic-bezier(.3, .9, .3, 1), width .42s cubic-bezier(.3, .9, .3, 1), height .42s cubic-bezier(.3, .9, .3, 1); }
+#tour-card { --round: 14px; position: absolute; width: min(340px, calc(100vw - 24px)); padding: 18px 20px 16px; box-shadow: 0 0 0 1px var(--edge), 0 18px 44px rgb(0 0 0 / .34); transition: transform .42s cubic-bezier(.3, .9, .3, 1); }
+#tour-card h1 { margin-top: 2px; }
+#tour-card p { margin-top: 6px; color: var(--ink-2); }
+#tour-card .form-end { margin-top: 16px; }
+#tour-card .form-end span { flex: 1; }
+#tour-skip { margin-left: -8px; }

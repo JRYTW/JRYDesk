@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="control_service">讓已連線的裝置在這台裝置上觸控、打字和按返回鍵。JRYDesk 不會記錄畫面內容。</string>
+</resources>

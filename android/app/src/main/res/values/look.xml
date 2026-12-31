@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#BB380C</color>
+    <color name="table">#F5F5F5</color>
+    <style name="Desk" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/table</item>
+        <item name="android:colorAccent">@color/brand</item>
+    </style>
+    <!-- Nothing of its own to see. -->
+    <style name="Clear" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

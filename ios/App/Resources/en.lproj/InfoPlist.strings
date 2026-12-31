@@ -1,0 +1,5 @@
+/* What iOS asks before the app may do it. */
+NSCameraUsageDescription = "To scan the QR code on a computer and connect to it.";
+NSLocalNetworkUsageDescription = "To connect to computers on this network that run JRYDesk.";
+NSMicrophoneUsageDescription = "JRYDesk only plays the sound of the computer. It does not use the microphone.";
+NSPhotoLibraryAddUsageDescription = "To save recordings, and pictures and videos from the computer, to Photos.";

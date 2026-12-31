@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
+<title>JRYDesk 螢幕投影</title>
+<link rel="stylesheet" href="../paper.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="cast.css">
+</head>
+<body>
+<canvas id="picture"></canvas>
+<p id="only" hidden></p>
+<p id="problem" role="alert" hidden></p>
+<div id="bar" class="paper">
+  <button id="mute" class="btn" aria-pressed="false">靜音</button>
+  <button id="top" class="btn" aria-pressed="false">置頂</button>
+  <button id="full" class="btn">全螢幕</button>
+  <button id="stop" class="btn">停止投影</button>
+</div>
+<script src="cast.js"></script>
+</body>
+</html>

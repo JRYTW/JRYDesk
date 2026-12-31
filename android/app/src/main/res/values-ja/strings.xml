@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="control_service">接続中のデバイスがこの端末でタップ、入力、戻る操作をできるようにします。JRYDesk は画面の内容を記録しません。</string>
+</resources>

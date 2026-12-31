@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
+<title>JRYDesk</title>
+<link rel="stylesheet" href="../paper.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="arrival.css">
+</head>
+<body>
+<svg hidden><symbol id="i-monitor" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM9 20h6M12 16v4"/></symbol><symbol id="i-window" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9.500h16M12 11.800v5M9.500 14.300h5"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6z"/><path d="M9 11.8l2.2 2.2L15.2 10"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M15.5 5.2a3.5 3.5 0 0 1 0 6.6M17.5 14.3c2.200.6 3.6 2.3 4 5.2"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM10.11 5.16L10.43 2.83L13.57 2.83L13.89 5.16L15.50 5.82L17.37 4.41L19.59 6.63L18.18 8.50L18.84 10.11L21.17 10.43L21.17 13.57L18.84 13.89L18.18 15.50L19.59 17.37L17.37 19.59L15.50 18.18L13.89 18.84L13.57 21.17L10.43 21.17L10.11 18.84L8.50 18.18L6.63 19.59L4.41 17.37L5.82 15.50L5.16 13.89L2.83 13.57L2.83 10.43L5.16 10.11L5.82 8.50L4.41 6.63L6.63 4.41L8.50 5.82Z"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.2M20 5v6h-6"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.6"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2M7 9h6M7 12.5h6M7 16h4"/></symbol><symbol id="i-notice" viewBox="0 0 24 24"><path d="M4 10v4h3l8 4V6L7 10zM18.500 9.500a4 4 0 0 1 0 5M8 14v5h2.500v-3.800"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.800 19.500h18.400zM12 10v4.500M12 17.200v.1"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
+<aside>
+  <div class="brand"><svg class="logo" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#0a0a0a" d="M0 0h16v16h-16z"/><path fill="#f4f4ef" d="M9 3h3v10h-3z"/><path fill="#f4f4ef" d="M4 10h8v3h-8z"/><path fill="#f4f4ef" d="M4 8h3v5h-3z"/><path fill="#ff4b1f" d="M4 3h3v3h-3z"/></svg>JRYDesk</div>
+  <nav role="tablist" aria-orientation="vertical">
+    <button role="tab" id="tab-home" aria-controls="home" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>連線</button>
+    <button role="tab" id="tab-access" aria-controls="access" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>存取權限</button>
+    <button role="tab" id="tab-settings" aria-controls="settings" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg>程式設定</button>
+  </nav>
+  <button role="tab" id="tab-account" aria-controls="account" aria-selected="false"><span class="face" id="me-face"></span><span id="me-text"><strong id="me-name"></strong><small id="me-plan" class="plan-badge"></small></span></button>
+</aside>
+<div id="drag"></div>
+
+<main id="home" role="tabpanel" aria-labelledby="tab-home">
+  <form id="go">
+    <input id="address-input" placeholder="輸入遠端裝置的 ID" aria-label="遠端裝置的 ID" autocomplete="off" spellcheck="false" maxlength="300">
+    <button class="btn main">連線<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button type="button" class="btn" id="window-new" title="新視窗" aria-label="新視窗"><svg class="i" aria-hidden="true"><use href="#i-window"/></svg></button>
+  </form>
+  <p id="go-msg" class="msg bad" role="alert" hidden></p>
+  <section id="out" aria-label="控制中的電腦" hidden><ul id="windows"></ul></section>
+
+  <section id="here" class="paper" aria-label="這台電腦">
+    <div id="own-cover" class="cover"></div>
+    <div class="fact">
+      <h2>這台電腦的 ID</h2>
+      <output id="host-id"></output>
+      <div class="tools"><button class="tool" data-copy="id" title="複製 ID" aria-label="複製 ID"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button><button class="tool" id="qr-open" title="用手機掃描" aria-label="用手機掃描"><svg class="i" aria-hidden="true"><use href="#i-qr"/></svg></button></div>
+    </div>
+    <div class="fact">
+      <h2>一次性密碼</h2>
+      <output id="password" aria-live="off"></output>
+      <div class="tools"><button class="tool" data-copy="password" title="複製密碼" aria-label="複製密碼"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button><button class="tool" id="rotate" title="更換密碼" aria-label="更換密碼"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button></div>
+    </div>
+    <p class="note" id="locked" hidden><span id="locked-text"></span><button class="link" id="unlock">解除鎖定</button></p>
+    <p id="reach"><svg id="reach-mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path id="reach-sign"/></svg><span id="reach-text" role="status"></span><button class="link" id="reconnect" hidden>重新連線</button></p>
+  </section>
+
+  <form id="join" class="paper bar" hidden>
+    <div><strong>加入伺服器</strong><small id="join-msg" role="status"></small></div>
+    <input id="join-code" autocomplete="off" spellcheck="false" maxlength="128" placeholder="加入碼" aria-label="加入碼" required><button class="btn go">加入</button>
+  </form>
+
+  <div id="enter" class="paper bar" hidden>
+    <div><strong>登入後即可遠端連線</strong><small id="enter-msg" role="status">也可以在程式設定啟用授權碼</small></div>
+    <button class="btn" id="enter-cancel" hidden>取消</button><button class="btn go" id="enter-go">使用 Google 登入</button>
+  </div>
+
+  <section id="sessions" hidden>
+    <div class="head"><h1 id="sessions-count"></h1><button class="btn stop" id="disconnect-all">全部中斷</button></div>
+    <ul id="people" class="paper"></ul>
+    <div id="chat" class="paper" hidden>
+      <div id="chat-log" role="log" aria-live="polite"></div>
+      <form id="chat-form"><input id="chat-text" maxlength="2000" placeholder="輸入訊息" aria-label="聊天訊息" autocomplete="off"><button class="btn go">傳送</button></form>
+    </div>
+  </section>
+
+  <section id="news-box" aria-labelledby="news-title" hidden>
+    <div class="head"><h1 id="news-title"><button id="news-fold" aria-expanded="true" aria-controls="news-body">最新消息<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button></h1><span class="muted" id="news-latest"></span>
+      <div class="tools"><button class="tool" id="news-back" title="上一則" aria-label="上一則"><svg class="i flip" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="tool" id="news-on" title="下一則" aria-label="下一則"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    </div>
+    <div id="news-body"><ul id="news" tabindex="-1"></ul></div>
+  </section>
+
+  <section id="desks-box" aria-label="遠端裝置">
+    <div class="head"><h1>遠端裝置</h1>
+      <div class="segments" role="radiogroup" aria-label="篩選">
+        <button role="radio" data-filter="recent" aria-checked="true">最近</button><button role="radio" data-filter="favorite" aria-checked="false">最愛</button><button role="radio" data-filter="near" aria-checked="false">探索</button>
+      </div>
+      <button class="btn" id="desks-pick">選取</button><button class="btn main" id="desks-go" hidden></button>
+    </div>
+    <ul id="desks"></ul>
+    <p id="desks-empty" class="muted"></p>
+  </section>
+</main>
+
+<main id="access" role="tabpanel" aria-labelledby="tab-access" hidden>
+  <section>
+    <h1>連線方式</h1>
+    <div class="paper rows">
+      <div class="row"><div><strong>一次性密碼</strong></div><select data-entry="oneTime" aria-label="一次性密碼的權限組"></select></div>
+      <div class="row"><div><strong>手動接受</strong></div><input type="checkbox" id="allow-prompt" aria-label="手動接受"><select data-entry="prompt" aria-label="手動接受的權限組"></select></div>
+    </div>
+  </section>
+  <section>
+    <div class="head"><h1>無人值守密碼</h1><button class="btn" id="password-add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>新增</button></div>
+    <div class="paper rows">
+      <ul id="passwords" class="rows"></ul>
+      <p class="muted" id="passwords-empty">沒有人在電腦前時，用這裡的密碼連線</p>
+      <div class="row"><div><strong>兩步驟驗證</strong><small id="two-factor-note"></small></div><button class="btn" id="two-factor"></button></div>
+    </div>
+  </section>
+  <section>
+    <div class="head"><h1>權限組</h1><button class="btn" id="role-add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>新增</button></div>
+    <div class="paper" id="roles-box">
+      <div id="roles" role="radiogroup" aria-label="權限組"></div>
+      <div id="role">
+        <div class="head" id="role-head"><input id="role-name" maxlength="20" aria-label="權限組名稱"><button class="link bad" id="role-remove">刪除</button></div>
+        <div class="switches" id="role-perms"></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h1>信任的裝置</h1>
+    <ul id="trusted" class="paper rows"></ul>
+    <p class="muted" id="trusted-empty">沒有信任的裝置</p>
+  </section>
+  <section id="blocked-box" hidden>
+    <h1>已封鎖</h1>
+    <ul id="blocked" class="paper rows"></ul>
+  </section>
+  <section>
+    <div class="head"><h1>連線紀錄</h1><button class="btn" id="log-clear">清除</button></div>
+    <ul id="log" class="paper rows"></ul>
+    <p class="muted" id="log-empty">沒有紀錄</p>
+  </section>
+</main>
+
+<main id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+  <section>
+    <h1>一般</h1>
+    <div class="paper rows">
+      <label class="row"><strong>登入 Windows 時自動啟動</strong><input type="checkbox" id="login"></label>
+      <label class="row"><strong>允許多人同時連線 <small class="plan-badge" data-plan="paid" id="many-plan" hidden>Pro</small></strong><input type="checkbox" id="allow-many"></label>
+      <label class="row"><div><strong>可被探索</strong><small>同一個區域網路的裝置看得到這台電腦</small></div><input type="checkbox" id="discoverable"></label>
+      <label class="row"><div><strong>接收手機投影 <small class="plan-badge" data-plan="paid" id="cast-plan" hidden>Pro</small></strong><small>iPhone 用 AirPlay，Android 用 JRYDesk</small></div><input type="checkbox" id="allow-cast"></label>
+      <label class="row"><strong>自動更新</strong><input type="checkbox" id="auto-update"></label>
+      <div class="row" id="invite-row"><div><strong>新增電腦</strong><small id="invite-msg" role="status"></small></div><output id="invite-code" class="code"></output><button class="btn" id="invite">產生加入碼</button></div>
+    </div>
+  </section>
+  <section>
+    <h1>外觀</h1>
+    <div class="paper rows">
+      <div class="row"><strong id="theme-name">主題</strong><div class="segments" id="look-theme" role="radiogroup" aria-labelledby="theme-name"><button role="radio" data-value="system">跟隨系統</button><button role="radio" data-value="light">淺色</button><button role="radio" data-value="dark">深色</button></div></div>
+      <div class="row"><strong id="palette-name">配色</strong><div class="swatches" id="look-palette" role="radiogroup" aria-labelledby="palette-name"></div></div>
+      <label class="row"><strong>字體大小</strong><select id="look-size"></select></label>
+      <label class="row"><strong>語言</strong><select id="look-language"></select></label>
+    </div>
+  </section>
+  <section>
+    <h1>無障礙</h1>
+    <div class="paper rows">
+      <label class="row"><strong>高對比</strong><input type="checkbox" id="look-contrast"></label>
+      <label class="row"><strong>減少動態效果</strong><input type="checkbox" id="look-calm"></label>
+    </div>
+  </section>
+  <section id="service">
+    <h1>系統</h1>
+    <div class="paper rows">
+      <div class="row"><div><strong>控制鎖定與登入畫面</strong><small id="service-msg" role="status"></small></div><button class="btn stop" id="service-remove">移除</button><button class="btn" id="service-add"></button></div>
+      <div class="row"><div><strong>遠端印表機</strong><small id="printer-msg" role="status"></small></div><button class="btn" id="printer"></button></div>
+      <div class="row"><div><strong>網路喚醒</strong><small id="wake-note"></small></div></div>
+      <div class="row"><div><strong>硬體加速</strong><small id="hardware-note" role="status"></small></div><button class="btn" id="restart" hidden>重新啟動</button><input type="checkbox" id="hardware" aria-label="硬體加速"></div>
+    </div>
+  </section>
+  <section id="book">
+    <h1>遠端裝置清單</h1>
+    <div class="paper rows">
+      <div class="row"><div><strong id="book-title-row">在我的裝置間同步</strong><small id="book-msg" role="status"></small></div>
+        <span id="book-off"><button class="btn" id="book-join">輸入同步碼</button><button class="btn" id="book-create">產生同步碼</button></span>
+        <span id="book-on" hidden><button class="btn" id="book-show">加入裝置</button><button class="btn" id="book-stop">停止</button><button class="btn stop" id="book-erase">刪除資料</button></span>
+      </div>
+      <form id="book-form" class="row" hidden>
+        <input id="book-code" autocomplete="off" spellcheck="false" maxlength="400" placeholder="XXXX-XXXX-…" aria-label="同步碼">
+        <button type="button" class="btn" id="book-cancel">取消</button><button class="btn go">加入</button>
+      </form>
+    </div>
+  </section>
+  <section id="developer" hidden>
+    <div class="head"><h1>開發者</h1><button class="btn" id="developer-off">隱藏</button></div>
+    <form id="server-form" class="paper rows">
+      <label class="row"><strong>網際網路</strong><input type="radio" name="mode" value="internet"></label>
+      <div class="row"><input id="server-url" type="text" placeholder="https://…" aria-label="伺服器網址" spellcheck="false"><input id="server-key" type="password" aria-label="伺服器金鑰" autocomplete="off" maxlength="128"></div>
+      <label class="row"><strong>只限區域網路</strong><input type="radio" name="mode" value="lan"></label>
+      <div class="row"><p class="msg" id="server-msg" role="status"></p><button class="btn go">套用</button></div>
+    </form>
+  </section>
+  <section>
+    <h1>關於</h1>
+    <div class="paper rows">
+      <div class="row"><div><strong id="version">JRYDesk</strong><small id="update-msg" role="status"></small></div><button class="btn" id="update-check">檢查更新</button><button class="btn go" id="update-go" hidden></button></div>
+      <div class="row"><strong>教學</strong><button class="btn" id="tour-again">開始</button></div>
+      <button class="row" id="copyright"><span><strong>© 2026 JRYTW</strong><small>以 GPL-3.0 授權開放原始碼，使用的第三方軟體屬於各自的作者</small></span><span class="site">desk.jrytw.com<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+    </div>
+  </section>
+</main>
+
+<main id="account" role="tabpanel" aria-labelledby="tab-account" hidden>
+  <section class="paper" id="me">
+    <span class="face big" id="account-face"></span>
+    <div><h1 id="account-name"></h1><p class="muted" id="account-mail"></p></div>
+    <div id="me-acts"><button class="btn" id="sign-in-cancel" hidden>取消</button><button class="btn main" id="sign-in">使用 Google 登入</button><button class="btn" id="sign-out" hidden>登出</button></div>
+    <p class="msg" id="account-msg" role="status"></p>
+  </section>
+  <section>
+    <h1>方案</h1>
+    <div id="plan-box">
+    <div class="member" id="member"><svg id="member-art" viewBox="0 0 320 200" aria-hidden="true"></svg><span class="brand-name">JRYDesk</span><strong id="plan-name"></strong><div class="foot"><span id="plan-holder"></span><span id="plan-note"></span></div></div>
+    <div class="paper rows">
+      <div class="row fact"><span id="fact-when">每次連線</span><strong id="fact-time"></strong></div>
+      <div class="row fact"><span>已登入的裝置</span><strong id="fact-devices"></strong></div>
+      <div class="row fact"><span>遠端裝置</span><strong id="fact-desks"></strong></div>
+      <div class="row" id="licence-row" hidden><div><strong id="licence-name"></strong><small id="licence-note"></small></div><button class="btn stop" id="licence-remove">移除</button></div>
+      <form class="row" id="licence-form"><input id="licence-code" autocomplete="off" spellcheck="false" maxlength="60" placeholder="授權碼" aria-label="授權碼" required><button class="btn go">啟用</button></form>
+      <p class="msg" id="licence-msg" role="status"></p>
+    </div>
+    </div>
+  </section>
+  <section id="devices-box" hidden>
+    <h1>已登入的裝置</h1>
+    <ul class="paper rows" id="devices"></ul>
+    <p class="msg bad" id="devices-msg" role="alert"></p>
+    <button class="link bad" id="account-delete">刪除帳戶</button>
+  </section>
+</main>
+
+<dialog id="arrival" aria-labelledby="arrival-text">
+  <div id="arrival-back"></div><div id="arrival-dots"></div><div id="arrival-glow"></div>
+  <div class="a-waves" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="arrival-who"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle id="arrival-ring" cx="60" cy="60" r="56" pathLength="1"/><g id="arrival-spark"><circle cx="60" cy="4" r="4"/></g></svg><span class="face" id="arrival-face"></span><span id="arrival-badge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.500l3.500 3.500 6.500-7"/></svg></span></div>
+  <div class="a-logo" id="arrival-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="a-word" id="arrival-word" aria-hidden="true"><b>J</b><b>R</b><b>Y</b><b>D</b><b>e</b><b>s</b><b>k</b></div>
+  <p id="arrival-hello"></p>
+  <p id="arrival-text" role="status"></p>
+  <button class="link" id="arrival-skip">跳過</button>
+</dialog>
+
+<dialog id="tour" aria-labelledby="tour-title" aria-describedby="tour-text">
+  <div id="tour-hole"></div>
+  <div class="paper" id="tour-card">
+    <small id="tour-count"></small><h1 id="tour-title"></h1><p id="tour-text"></p>
+    <div class="form-end"><button class="link" id="tour-skip">跳過</button><span></span><button class="btn" id="tour-back">上一步</button><button class="btn go" id="tour-next"></button></div>
+  </div>
+</dialog>
+
+<dialog id="unlock-dialog" class="paper" aria-labelledby="unlock-title">
+  <div class="unlock">
+    <div class="member" id="unlock-card"><svg id="unlock-art" viewBox="0 0 320 200" aria-hidden="true"></svg><span class="brand-name">JRYDesk</span><strong id="unlock-plan"></strong><div class="foot"><span id="unlock-name"></span><span id="unlock-until"></span></div></div>
+    <h1 id="unlock-title"></h1>
+    <ul class="perks" id="unlock-perks"></ul>
+  </div>
+  <form method="dialog" class="form-end"><button class="btn go">開始使用</button></form>
+  <canvas class="confetti" id="unlock-paper" aria-hidden="true"></canvas>
+</dialog>
+
+<dialog id="ask-dialog" class="paper" aria-labelledby="ask-title">
+  <h1 id="ask-title"></h1>
+  <form method="dialog" class="form-end"><button class="btn" value="">取消</button><button class="btn stop" value="yes" id="ask-yes"></button></form>
+</dialog>
+
+<dialog id="erase-dialog" class="paper" aria-labelledby="erase-title">
+  <h1 id="erase-title">刪除帳戶</h1>
+  <p class="muted" id="erase-step"></p>
+  <form id="erase-form">
+    <div id="erase-1">
+      <ul class="erase-list"><li>帳戶與所有已登入的裝置</li><li>同步的裝置清單</li><li>會員資格，除非來自授權碼</li></ul>
+      <label class="row"><strong>我了解刪除後無法復原</strong><input type="checkbox" id="erase-known"></label>
+    </div>
+    <p id="erase-2">用這個帳戶的 Google 帳號再登入一次，確認是你本人</p>
+    <label class="field" id="erase-3"><span id="erase-label"></span><input id="erase-mail" autocomplete="off" spellcheck="false" maxlength="254"></label>
+    <p class="msg" id="erase-msg" role="alert"></p>
+    <div class="form-end"><button type="button" class="btn" id="erase-cancel">取消</button><button class="btn go" id="erase-go"></button></div>
+  </form>
+</dialog>
+
+<dialog id="password-dialog" class="paper" aria-labelledby="password-title">
+  <h1 id="password-title"></h1>
+  <form id="password-form">
+    <label for="password-name">名稱</label>
+    <input id="password-name" maxlength="20" autocomplete="off" placeholder="例如：手機、家人">
+    <label for="password-value">密碼</label>
+    <div class="with-tools"><input id="password-value" type="password" maxlength="128" autocomplete="new-password" spellcheck="false" aria-describedby="password-note">
+      <button type="button" class="link" id="password-show" aria-pressed="false">顯示</button><button type="button" class="link" id="password-make">產生</button></div>
+    <small id="password-note"></small>
+    <label for="password-role">權限組</label>
+    <select id="password-role"></select>
+    <p class="msg" id="password-msg" role="alert"></p>
+    <div class="form-end"><button type="button" class="link bad" id="password-remove">移除</button><button type="button" class="btn" id="password-cancel">取消</button><button class="btn go">儲存</button></div>
+  </form>
+</dialog>
+
+<dialog id="update-dialog" class="paper" aria-labelledby="update-title">
+  <h1 id="update-title"></h1>
+  <p class="muted" id="update-forced" hidden>要更新才能繼續使用</p>
+  <ul id="update-notes"></ul>
+  <form method="dialog" class="form-end"><button class="btn" value="later" id="update-later">稍後</button><button class="btn go" value="now" id="update-now"></button></form>
+</dialog>
+
+<dialog id="news-dialog" class="paper" aria-labelledby="news-dialog-title">
+  <img id="news-dialog-picture" alt="" hidden>
+  <p class="muted" id="news-dialog-about"></p>
+  <h1 id="news-dialog-title"></h1>
+  <p id="news-dialog-body"></p>
+  <form method="dialog" class="form-end"><button type="button" class="btn go" id="news-dialog-link">了解更多</button><button class="btn">關閉</button></form>
+</dialog>
+
+<dialog id="qr-dialog" class="paper" aria-labelledby="qr-title">
+  <h1 id="qr-title">用手機掃描</h1>
+  <img id="qr" class="code-qr" alt="連線用 QR code" hidden>
+  <p id="qr-empty" class="muted">準備中…</p>
+  <div class="qr-link"><code id="link"></code><button class="tool" data-copy="link" title="複製連結" aria-label="複製連結"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+  <label id="address-row" hidden>網路卡 <select id="address"></select></label>
+  <p class="note" id="firewall" hidden>防火牆可能擋住手機：請把目前的網路改成「私人」（PD-822）</p>
+  <form method="dialog" class="form-end"><button class="btn">關閉</button></form>
+</dialog>
+
+<dialog id="desk-dialog" class="paper" aria-labelledby="desk-title">
+  <form method="dialog">
+    <div class="cover" id="desk-art"></div>
+    <h1 id="desk-title"></h1>
+    <p class="muted" id="desk-address"></p>
+    <label class="field">名稱<input id="desk-alias" maxlength="40" autocomplete="off"></label>
+    <label class="row"><strong>我的最愛</strong><input type="checkbox" id="desk-favorite"></label>
+    <div class="desk-more"><button type="button" class="link" id="desk-forget">忘記登入</button><button type="button" class="link bad" id="desk-remove">從清單移除</button></div>
+    <div class="form-end"><button class="btn" value="cancel">取消</button><button class="btn go" value="save">儲存</button></div>
+  </form>
+</dialog>
+
+<dialog id="book-dialog" class="paper" aria-labelledby="book-title">
+  <h1 id="book-title">加入其他裝置</h1>
+  <img class="code-qr" id="book-qr" alt="同步用的 QR code">
+  <code class="code-text" id="book-key"></code>
+  <form method="dialog" class="form-end"><button class="btn go">完成</button></form>
+</dialog>
+
+<dialog id="two-factor-dialog" class="paper" aria-labelledby="two-factor-title">
+  <h1 id="two-factor-title">兩步驟驗證</h1>
+  <form id="two-factor-form">
+    <p class="muted">用驗證 App 掃描，或輸入金鑰</p>
+    <img class="code-qr" id="two-factor-qr" alt="驗證 App 用的 QR code">
+    <code class="code-text" id="two-factor-key"></code>
+    <label class="field">6 位數驗證碼<input id="two-factor-code" inputmode="numeric" autocomplete="off" maxlength="12"></label>
+    <p class="msg" id="two-factor-msg" role="alert"></p>
+    <div class="form-end"><button type="button" class="btn" id="two-factor-cancel">取消</button><button class="btn go">開啟</button></div>
+  </form>
+  <div id="recovery" hidden>
+    <p class="muted">請保存復原碼，每組只能用一次，關閉後不再顯示。</p>
+    <ol id="recovery-codes"></ol>
+    <div class="form-end"><button class="btn go" id="recovery-done">已保存</button></div>
+  </div>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>

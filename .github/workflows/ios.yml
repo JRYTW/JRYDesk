@@ -1,0 +1,41 @@
+name: iOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configuration
+        env:
+          CONFIG: ${{ secrets.JRYDESK_CONFIG }}
+        run: |
+          if [ -n "$CONFIG" ]; then printf '%s' "$CONFIG" > jrydesk.config.json; fi
+          node ios/App/Tools/build-config.mjs jrydesk.config.json | while IFS= read -r line; do echo "::add-mask::${line#*=}"; echo "$line" >> "$GITHUB_ENV"; done
+      - working-directory: ios/JRYDeskCore
+        run: swift test
+      - working-directory: ios
+        run: brew install --quiet xcodegen && xcodegen generate
+      - name: Archive without signing
+        working-directory: ios
+        run: |
+          xcodebuild archive -project JRYDesk.xcodeproj -scheme JRYDesk -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/JRYDesk.xcarchive \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | grep -E "error:|\*\* " || true
+          test -d build/JRYDesk.xcarchive/Products/Applications/JRYDesk.app
+          mkdir -p build/ipa/Payload
+          cp -R build/JRYDesk.xcarchive/Products/Applications/JRYDesk.app build/ipa/Payload/
+          (cd build/ipa && zip -qry ../JRYDesk.ipa Payload)
+      - uses: actions/upload-artifact@v4
+        with: { name: JRYDesk, path: ios/build/JRYDesk.ipa, if-no-files-found: error }

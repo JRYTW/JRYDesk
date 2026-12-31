@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { height: 100%; }
+/* look.ts has not run yet. */
+html:not([data-theme]) { visibility: hidden; }
+body {
+  margin: 0; min-height: 100%; background: var(--table); color: var(--ink); user-select: none;
+  font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+}
+html[lang='zh-Hans'] body { font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; }
+html[lang='ja'] body { font-family: "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+.muted { color: var(--ink-2); }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.link { border: 0; background: none; padding: 4px 6px; color: var(--lagoon); font-weight: 600; cursor: pointer; border-radius: 6px; }
+.link:hover { background: var(--sheet-2); }
+.link.bad { color: var(--danger); }
+.logo { width: 26px; height: 26px; display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+input:not([type=checkbox], [type=radio]), select {
+  min-width: 0; min-height: 36px; padding: 5px 11px; border: 0; border-radius: 8px; background: var(--sheet-2); user-select: text; outline-offset: 0;
+}
+select { padding-right: 6px; cursor: pointer; }
+input:disabled, select:disabled { opacity: .5; }
+/* A switch, as in the settings of Windows. */
+input[type=checkbox] {
+  appearance: none; width: 40px; height: 20px; margin: 0; flex: none; border-radius: 10px; background: var(--ink-2); position: relative; cursor: pointer; transition: background-color .15s;
+}
+input[type=checkbox]::before { content: ''; position: absolute; left: 4px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--sheet); transition: transform .15s; }
+input[type=checkbox]:checked { background: var(--lagoon); }
+input[type=checkbox]:checked::before { transform: translateX(20px); }
+input[type=checkbox]:disabled { opacity: .4; cursor: default; }
+input[type=radio] { accent-color: var(--lagoon); width: 18px; height: 18px; margin: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,5 @@
+/* What iOS asks before the app may do it. */
+NSCameraUsageDescription = "パソコンの QR コードを読み取って接続するために使います。";
+NSLocalNetworkUsageDescription = "同じネットワークで JRYDesk を実行しているパソコンに接続するために使います。";
+NSMicrophoneUsageDescription = "JRYDesk はパソコンの音を再生するだけで、マイクは使いません。";
+NSPhotoLibraryAddUsageDescription = "録画と、パソコンからダウンロードした画像や動画を「写真」に保存するために使います。";

@@ -1,0 +1,139 @@
+name: JRYDesk
+
+options:
+  minimumXcodeGenVersion: "2.40.0"
+  bundleIdPrefix: app.jrydesk
+  developmentLanguage: zh-Hant
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "6.0.0"
+    # The workflow passes its run number, so that every build is newer than the one before.
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_BITCODE: "NO"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: "NO"
+    DEVELOPMENT_TEAM: ""
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+
+packages:
+  JRYDeskCore:
+    path: JRYDeskCore
+  WebRTC:
+    url: https://github.com/stasel/WebRTC
+    exactVersion: 159.0.0
+
+targets:
+  JRYDesk:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+      # The words of all clients; Traditional Chinese is the text in the source itself.
+      - path: ../packages/i18n/src/en.json
+        buildPhase: resources
+      - path: ../packages/i18n/src/ja.json
+        buildPhase: resources
+      - path: ../packages/i18n/src/zh-Hans.json
+        buildPhase: resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: JRYDesk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [zh-Hant, zh-Hans, en, ja]
+        LSRequiresIPhoneOS: true
+        # From jrydesk.config.json; the workflow checks and exports them. Empty: no built-in server, no updates.
+        PDServerURL: ${PD_SERVER_URL}
+        PDFormerURL: ${PD_FORMER_URL}
+        PDUpdateKey: ${PD_UPDATE_KEY}
+        PDUpdatesFolder: ${PD_UPDATES_FOLDER}
+        # To see whether SideStore or AltStore is installed.
+        LSApplicationQueriesSchemes: [sidestore, altstore]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # Without this, trackpad clicks arrive as finger touches and scrolling as a drag.
+        UIApplicationSupportsIndirectInputEvents: true
+        CADisableMinimumFrameDurationOnPhone: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Plain http is needed for computers on the local network; Core refuses it for any other address.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSCameraUsageDescription: 用來掃描電腦上的 QR code，直接連線。
+        NSBonjourServices: [_jrydesk._tcp]
+        NSLocalNetworkUsageDescription: 用來連線到同一個網路上、正在執行 JRYDesk 的電腦。
+        NSMicrophoneUsageDescription: JRYDesk 只播放電腦的聲音，不會使用麥克風。
+        NSPhotoLibraryAddUsageDescription: 用來將錄影和從電腦下載的圖片與影片儲存到「照片」。
+        # Recordings show up in the Files app.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.jrydesk.ios
+        PRODUCT_NAME: JRYDesk
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - package: JRYDeskCore
+        product: JRYDeskCore
+      # A binary Swift package: Xcode embeds the framework by itself. An explicit "embed" would copy it twice.
+      - package: WebRTC
+        product: WebRTC
+
+  JRYDeskTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AppTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.jrydesk.ios.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+    dependencies:
+      - target: JRYDesk
+
+  JRYDeskUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: AppUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.jrydesk.ios.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_TARGET_NAME: JRYDesk
+    dependencies:
+      - target: JRYDesk
+
+schemes:
+  JRYDesk:
+    build:
+      targets:
+        JRYDesk: all
+        JRYDeskTests: [test]
+        JRYDeskUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - JRYDeskTests
+        - JRYDeskUITests
+    archive:
+      config: Release
